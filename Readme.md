@@ -20,5 +20,5 @@
 * Load data from CSV file: Can load a data from CSv file.
 Note: For loading data into csv file user needs to follow a certain template for adding data using csv. Otherwise error would be thrown by python. The template file is in data folder named data_csv.csv.
 
-#### This version is pretty barebones right now and does not handle error very well. While some of the error correction is implemented It is still not fully developed web-app and right now I only implemented terminal version of what the app can do.
+#### This version is pretty barebones right now and does not handle errors very well. While some of the error correction is implemented It is still not fully developed web-app and right now I only implemented terminal version of what the app can do.
 
