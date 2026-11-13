@@ -1,5 +1,5 @@
 from base import income_adder, income_expenses, expense_adder
-
+from logo import logo
 
 total_income = 0
 total_expenses = 0
@@ -16,6 +16,7 @@ def budget_calculator():
 
 running = True
 print("Welecome")
+print(logo)
 while running:
     print("This is a terminal version of Expense Tracker :-)")
     choice = input("Do you want to add income or expense? Enter income or expense: ")
