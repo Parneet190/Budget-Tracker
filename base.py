@@ -1,3 +1,5 @@
+import pandas as pd
+
 # Predefined Dictionary structure
 income_expenses = {
     "income": {
@@ -13,6 +15,21 @@ income_expenses = {
     }
 
 
+def load_csv(path):
+    """
+    Load csv files in a pre-defined structure. More details in readme.md
+    Please go with the format of csv otherwise file would not be loaded.
+    """
+    data_dict = pd.read_csv(path).to_dict()
+    for keys in data_dict["Type"]:
+        if data_dict["Type"][keys] == "Income":
+            income_expenses["income"]["date"].append(data_dict["Date"][keys])
+            income_expenses["income"]["category"].append(data_dict["Category"][keys])
+            income_expenses["income"]["amount"].append(data_dict["Amount"][keys])
+        elif data_dict["Type"][keys] == "Expense":
+            income_expenses["expense"]["date"].append(data_dict["Date"][keys])
+            income_expenses["expense"]["category"].append(data_dict["Category"][keys])
+            income_expenses["expense"]["amount"].append(data_dict["Amount"][keys])
 
 # This functions add the income and create new category.
 def income_adder():
@@ -25,7 +42,7 @@ def income_adder():
     category = input("Please enter you income Category: ")
     amount = round(float(input("Please enter your income amount: ")),2)
     income_expenses["income"]["date"].append(date)
-    income_expenses["income"]["category"].append(category.lower())
+    income_expenses["income"]["category"].append(category)
     income_expenses["income"]["amount"].append(amount)
     return amount
 
@@ -42,7 +59,7 @@ def expense_adder():
     category = input("Please enter you expense Category: ")
     amount = round(float(input("Please enter your expense amount: ")), 2)
     income_expenses["expense"]["date"].append(date)
-    income_expenses["expense"]["category"].append(category.lower())
+    income_expenses["expense"]["category"].append(category)
     income_expenses["expense"]["amount"].append(amount)
     return amount
 
@@ -54,5 +71,26 @@ def budget_calculator(ie):
     Cacluates money left by deducting total_expenses from total_income.
     Returns money_left
     '''
-    money_left = sum(ie["income"]["amount"]) - sum(ie["expense"]["amount"])
+    money_left = round(sum(ie["income"]["amount"]) - sum(ie["expense"]["amount"]), 2)
     return money_left
+
+
+
+def category_calculator(category, type):
+    """
+    Calculator a total for particular category.
+    Return Total at the end.
+    """
+    index_list = [i for i, x in enumerate(income_expenses[type]["category"]) if x == category]
+    total = 0
+    for i in index_list:
+        total += income_expenses[type]["amount"][i]
+    return total
+
+
+def show_data():
+    print("Income: \n")
+    print(pd.DataFrame(income_expenses["income"]))
+    print("Expense: \n")
+    print(pd.DataFrame(income_expenses["expense"]))
+
