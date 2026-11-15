@@ -44,7 +44,7 @@ while running:
         load_csv(path=file_path)
     else:
         print("Oh something went wrong. Please check if there was a typo: ")
-    running_choice = input("Do you want to continue adding? To continue type yes or else no: ")
+    running_choice = input("To continue type yes or else no: ")
     if running_choice == "no" or running_choice == "No":
         running = False
     else:
