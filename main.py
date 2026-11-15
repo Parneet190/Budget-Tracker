@@ -1,4 +1,4 @@
-from base import income_adder, income_expenses, expense_adder, budget_calculator, show_data, load_csv, category_calculator
+from base import income_adder, income_expenses, expense_adder, budget_calculator, show_data, load_csv, category_calculator, load_json, save_json
 from logo import logo
 
 
@@ -18,6 +18,9 @@ while running:
                     (4) Total of a category
                     (5) Show data entered
                     (6) Load CSV file
+                    (7) Load Json file
+                    (8) Save data in json
+                    (9) Exit or Quit
                     Please enter a number or type the option: 
                     """).lower()                         #added lower at the end in case if user typed something in capital.
     if choice == "1" or choice == "add income":
@@ -33,7 +36,7 @@ while running:
             print(f"({i}) {c}")
         category = input("Please select category from above and type it exactly: ")
         if category in income_expenses[type]["category"]:
-            print(category_calculator(category, type))
+            print(f"The total for {type} {category} is: {category_calculator(category, type)}")
         else:
             print("There must be a type. Please try again next time.")
     elif choice == "5" or choice == "show data entered":
@@ -41,11 +44,20 @@ while running:
         show_data()
     elif choice == "6" or choice == "load csv file":
         file_path = input("Paste the Absolute Path here: ")
-        load_csv(path=file_path)
+        print(load_csv(path=file_path))
+    elif choice == "7":
+        first_q = input("Do you want to load from default save file. Type y or n: ")
+        if first_q in ["y", "yes", "Yes"]:
+            print(load_json())
+        elif first_q in ["n", "no", "No"]:
+            file_path = input("Paste the Absolute Path here: ")
+            print(load_json(file_path))
+        else:
+            print("Something went wrong")
+    elif choice == "8":
+        save_json()
+    elif choice == "9":
+        running = False
+        print("Ending the program")
     else:
         print("Oh something went wrong. Please check if there was a typo: ")
-    running_choice = input("To continue type yes or else no: ")
-    if running_choice == "no" or running_choice == "No":
-        running = False
-    else:
-        print("Welecome Again")

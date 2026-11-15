@@ -2,7 +2,7 @@ import pandas as pd
 import json
 
 
-SAVE_PATH = "/data/save_files/saves.json"
+SAVE_PATH = "data/save_files/saves.json"
 
 # Predefined Dictionary structure
 income_expenses = {
@@ -38,12 +38,18 @@ def load_csv(path):
     return "Read data Successfully"
 
 
-def load_json(path):
+def load_json(path=SAVE_PATH, load_to=income_expenses):
     """
     Reads json file and load it into income_expenses.
     """
     with open(path) as js:
-        income_expenses = json.load(js)
+        data = json.load(js)
+    income_expenses["income"]["date"].extend(data["income"]["date"])
+    income_expenses["income"]["category"].extend(data["income"]["category"])
+    income_expenses["income"]["amount"].extend(data["income"]["amount"])
+    income_expenses["expense"]["date"].extend(data["expense"]["date"])
+    income_expenses["expense"]["category"].extend(data["expense"]["category"])
+    income_expenses["expense"]["amount"].extend(data["expense"]["amount"])
     return "Read data successfully"
 
 
@@ -52,7 +58,7 @@ def save_json():
     Save new data and overwrites existing one.
     """
     with open(SAVE_PATH, mode="w") as s:
-        json.dump(income_expenses)
+        json.dump(income_expenses, fp=s, indent=4)
     return "Data saved successfully."
 
 # This functions add the income and create new category.

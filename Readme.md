@@ -20,9 +20,13 @@
 * Load data from CSV file: Can load a data from CSv file.
 Note: For loading data into csv file user needs to follow a certain template for adding data using csv. Otherwise error would be thrown by python. The template file is in data folder named data_csv.csv.
 
+* Load data from Json file: default path data/save_files/saves.json
+* Saving data into JSOn file: default path data/save_files/saves.json
+
+
+#### Loading data from csv and json right now assign data on top of the existing data in the income_expenses.
+
+#### Data can be saved in json after doing adding anything.
+
+
 #### This version is pretty barebones right now and does not handle errors very well. While some of the error correction is implemented It is still not fully developed web-app and right now I only implemented terminal version of what the app can do.
-
-## Right now every times loading data from json and csv overwrites existing data so please do it in the beginning.
-
-
-# Data can be saved in json after doing adding anything.
