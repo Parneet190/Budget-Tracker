@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set active = "months" %}
+{% block title %}Months{% endblock %}
+{% block content %}
+<h1>Month by month</h1>
+<p class="lede">What came in, what went out, and what was left each month.</p>
+{% if rows %}
+<div class="scroll">
+<table>
+  <thead><tr><th>Month</th><th class="num">Income</th><th class="num">Expenses</th><th class="num">Left</th></tr></thead>
+  <tbody>
+  {% for month, income, expense, left in rows %}
+    <tr><td>{{ month }}</td>
+        <td class="num income">{{ income|money }}</td>
+        <td class="num expense">{{ expense|money }}</td>
+        <td class="num {{ 'short' if left < 0 }}">{{ left|money }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+  <p class="empty">No transactions yet. <a href="/add">Add one</a>.</p>
+{% endif %}
+{% endblock %}

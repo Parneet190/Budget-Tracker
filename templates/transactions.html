@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set active = "transactions" %}
+{% block title %}Transactions{% endblock %}
+{% block content %}
+<h1>{{ kind ~ " transactions" if kind else "All transactions" }}</h1>
+<p class="filters">Show:
+  <a href="/transactions"{% if not kind %} aria-current="true"{% endif %}>All</a>
+  <a href="/transactions?type=Income"{% if kind == "Income" %} aria-current="true"{% endif %}>Income</a>
+  <a href="/transactions?type=Expense"{% if kind == "Expense" %} aria-current="true"{% endif %}>Expenses</a>
+</p>
+{% if rows %}
+<div class="scroll">
+<table>
+  <thead><tr><th>Date</th><th>Type</th><th>Category</th><th class="num">Amount</th></tr></thead>
+  <tbody>
+  {% for day, type, category, amount in rows %}
+    <tr>
+      <td>{{ day }}</td><td>{{ type }}</td><td>{{ category }}</td>
+      <td class="num {{ type|lower }}">{{ amount|money }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+  <p class="empty">No transactions here yet. <a href="/add">Add one</a>.</p>
+{% endif %}
+{% endblock %}

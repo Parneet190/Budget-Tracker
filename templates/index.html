@@ -1,19 +1,91 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Expense Tracker</title>
-</head>
-<body>
-    <h1>Welcome to the Expense Tracker</h1>
-    <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="income-add.html">Income Adder</a></li>
-        <li><a href="/">Expense adder</a></li>
-        <li><a href="/">Budger Calculator</a></li>
-        <li><a href="/">List of Incomes</a></li>
-        <li><a href="/">List of Expenses</a></li>
-    </ul>
-</body>
-</html>
+{% extends "base.html" %}
+{% set active = "dashboard" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_class %}wide{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+{% if count == 0 %}
+  <p class="empty">The database is empty. Run <code>python migrate.py</code> to load the
+  Milestone 1 data, or <a href="/add">add your first transaction</a>.</p>
+{% else %}
+  <p class="lede">{{ count }} transaction{{ "s" if count != 1 }}{% if first != last %}, {{ first }} to {{ last }}{% else %}
+  in {{ first }}{% endif %}.</p>
+
+  <section class="summary">
+    <table class="statement">
+      <tr><th scope="row">Total income</th><td class="num">{{ income|money }}</td></tr>
+      <tr><th scope="row">Less total expenses</th><td class="num">{{ expense|money }}</td></tr>
+      <tr class="balance {{ 'short' if left < 0 }}">
+        <th scope="row">Budget left</th><td class="num">{{ left|money }}</td>
+      </tr>
+    </table>
+    {% if kept is not none %}
+      <p class="kept">{% if left >= 0 %}{{ "%.1f"|format(kept) }}% of income is left over.
+      {% else %}Spending is {{ (-left)|money }} more than income.{% endif %}</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Month by month</h2>
+    {% if change is not none %}
+      <p>In {{ last_two[1][0] }} you spent {{ last_two[1][2]|money }},
+      {% if change > 0 %}{{ change|money }} more than
+      {% elif change < 0 %}{{ (-change)|money }} less than
+      {% else %}the same as{% endif %}
+      {{ last_two[0][0] }} ({{ last_two[0][2]|money }}).</p>
+    {% endif %}
+    <div class="months-chart">
+      {% for month, inc, exp, kept_m, inc_w, exp_w in month_bars %}
+      <div class="month">
+        <h3>{{ month }}</h3>
+        <div class="bar">
+          <p class="bar-line"><span>In</span><span class="num">{{ inc|money }}</span></p>
+          <span class="track" aria-hidden="true"><span class="fill income" style="width: {{ '%.1f'|format(inc_w) }}%"></span></span>
+        </div>
+        <div class="bar">
+          <p class="bar-line"><span>Out</span><span class="num">{{ exp|money }}</span></p>
+          <span class="track" aria-hidden="true"><span class="fill expense" style="width: {{ '%.1f'|format(exp_w) }}%"></span></span>
+        </div>
+        <p class="bar-line month-left"><span>Left</span><span class="num {{ 'short' if kept_m < 0 }}">{{ kept_m|money }}</span></p>
+      </div>
+      {% endfor %}
+    </div>
+    <p><a href="/months">See every month</a></p>
+  </section>
+
+  <div class="panels">
+    {% for heading, rows, kind, link in [("Where the money goes", spending, "expense", "/categories"),
+                                        ("Where it comes from", earning, "income", "/categories?type=Income")] %}
+    <section>
+      <h2>{{ heading }}</h2>
+      {% for label, amount, share, width in rows %}
+      <div class="bar">
+        <p class="bar-line"><span>{{ label }}</span>
+          <span class="num">{{ amount|money }}<span class="share">{{ "%.0f"|format(share) }}%</span></span></p>
+        <span class="track" aria-hidden="true"><span class="fill {{ kind }}" style="width: {{ '%.1f'|format(width) }}%"></span></span>
+      </div>
+      {% else %}
+      <p class="empty">None yet.</p>
+      {% endfor %}
+      <p><a href="{{ link }}">See every category</a></p>
+    </section>
+    {% endfor %}
+  </div>
+
+  <section>
+    <h2>Recent transactions</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Date</th><th>Type</th><th>Category</th><th class="num">Amount</th></tr></thead>
+      <tbody>
+      {% for day, type, category, amount in recent %}
+        <tr><td>{{ day }}</td><td>{{ type }}</td><td>{{ category }}</td>
+            <td class="num {{ type|lower }}">{{ amount|money }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <p><a href="/transactions">See every transaction</a></p>
+  </section>
+{% endif %}
+{% endblock %}

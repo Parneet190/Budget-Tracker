@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | Budget Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block page_class %}{% endblock %}">
+  <header>
+    <p class="brand"><a href="/">Budget Tracker</a></p>
+    <nav>
+      {% for href, name, label in [("/", "dashboard", "Dashboard"),
+                                   ("/transactions", "transactions", "Transactions"),
+                                   ("/categories", "categories", "Categories"),
+                                   ("/months", "months", "Months"),
+                                   ("/add", "add", "Add a transaction")] %}
+      <a href="{{ href }}"{% if active == name %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

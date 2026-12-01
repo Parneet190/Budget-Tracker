@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% set active = "categories" %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+<h1>{{ kind }} by category</h1>
+<p class="filters">Show:
+  <a href="/categories?type=Expense"{% if kind == "Expense" %} aria-current="true"{% endif %}>Expenses</a>
+  <a href="/categories?type=Income"{% if kind == "Income" %} aria-current="true"{% endif %}>Income</a>
+</p>
+{% if rows %}
+<div class="scroll">
+<table>
+  <thead><tr><th>Category</th><th class="num">Total</th><th class="num">Share</th></tr></thead>
+  <tbody>
+  {% for category, amount, share in rows %}
+    <tr><td>{{ category }}</td><td class="num">{{ amount|money }}</td>
+        <td class="num">{{ "%.1f"|format(share) }}%</td></tr>
+  {% endfor %}
+  </tbody>
+  <tfoot>
+    <tr class="balance"><th scope="row">Total</th><td class="num">{{ total|money }}</td><td class="num">100%</td></tr>
+  </tfoot>
+</table>
+</div>
+{% else %}
+  <p class="empty">No {{ kind|lower }} yet. <a href="/add">Add one</a>.</p>
+{% endif %}
+{% endblock %}
