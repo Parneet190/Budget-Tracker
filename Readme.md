@@ -34,3 +34,7 @@ Two patterns, each named in a comment where it lives, in `budgetdb.py`:
 
 - `milestone-1.ipynb`: the analysis notebook. Open it from this folder, then Kernel, Restart & Run All (needs `pip install notebook`).
 - `base.py` (load, save, calculate), `main.py` (terminal menu, `python main.py`), `logo.py` (banner).
+
+## AI Used
+
+I used AI for creating Javascript file for the dropdown of the add expense or add income input. This was done as I don't know how to code in Javascript for front-end. And I was not able to implement using this Python or CSS or HTML alone.
